@@ -348,7 +348,11 @@ export function Catalogue({ objets }: { objets: ObjetCatalogue[] }) {
                 <li key={objet.id}>
                   <Link
                     href={`/objets/${objet.slug}`}
-                    className={`flex h-full flex-col border border-bordure bg-carte hover:border-accent ${
+                    className={`flex h-full flex-col border bg-carte ${
+                      possede
+                        ? "border-possede ring-1 ring-possede"
+                        : "border-bordure hover:border-accent"
+                    } ${
                       compact
                         ? "gap-1 rounded-lg p-1.5"
                         : grand
