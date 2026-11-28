@@ -25,7 +25,11 @@ import {
   MARCHES,
   type ObjetCatalogue,
 } from "@/lib/catalogue/types";
-import { filtrerCollection, possedeObjet } from "@/lib/collection/collection";
+import {
+  filtrerCollection,
+  possedeObjet,
+  souhaiteObjet,
+} from "@/lib/collection/collection";
 import { useCollection } from "@/lib/collection/navigateur";
 
 const abonnesUrl = new Set<() => void>();
@@ -86,10 +90,15 @@ export function Catalogue({ objets }: { objets: ObjetCatalogue[] }) {
   const affiches = useMemo(() => {
     const base = filtrerObjets(objets, filtres);
     const liste = connecte
-      ? filtrerCollection(base, filtres.collection, collection.possessions)
+      ? filtrerCollection(
+          base,
+          filtres.collection,
+          collection.possessions,
+          collection.souhaits,
+        )
       : base;
     return trierObjets(liste, filtres.tri);
-  }, [objets, filtres, connecte, collection.possessions]);
+  }, [objets, filtres, connecte, collection.possessions, collection.souhaits]);
 
   const visibles = useMemo(() => affiches.slice(0, limite), [affiches, limite]);
 
@@ -256,6 +265,7 @@ export function Catalogue({ objets }: { objets: ObjetCatalogue[] }) {
             <option value="">Toute la collection</option>
             <option value="possedes">Possédés</option>
             <option value="manquants">Manquants</option>
+            <option value="souhaits">Liste de souhaits</option>
           </select>
         )}
       </div>
@@ -313,6 +323,8 @@ export function Catalogue({ objets }: { objets: ObjetCatalogue[] }) {
             {visibles.map((objet) => {
               const possede =
                 connecte && possedeObjet(collection.possessions, objet.id);
+              const souhaite =
+                connecte && souhaiteObjet(collection.souhaits, objet.id);
               return (
                 <li key={objet.id}>
                   <Link
@@ -327,6 +339,11 @@ export function Catalogue({ objets }: { objets: ObjetCatalogue[] }) {
                       {possede && (
                         <span className="absolute top-1.5 right-1.5 rounded-md bg-possede px-1.5 py-0.5 text-[10px] font-bold text-inverse shadow-sm">
                           ✓ Je l&apos;ai
+                        </span>
+                      )}
+                      {!possede && souhaite && (
+                        <span className="absolute top-1.5 right-1.5 rounded-md bg-souhait px-1.5 py-0.5 text-[10px] font-bold text-inverse shadow-sm">
+                          ★ Souhait
                         </span>
                       )}
                     </div>

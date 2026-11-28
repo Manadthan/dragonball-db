@@ -3,8 +3,10 @@ import type { ObjetCatalogue } from "@/lib/catalogue/types";
 import {
   avecObjet,
   ensemblePossessions,
+  ensembleSouhaits,
   filtrerCollection,
   possedeObjet,
+  souhaiteObjet,
 } from "./collection";
 
 const objet = (id: string): ObjetCatalogue => ({
@@ -28,10 +30,13 @@ const objet = (id: string): ObjetCatalogue => ({
 });
 
 describe("collection dragonball-db", () => {
-  it("gère l'ajout, le retrait et le filtre possédés / manquants", () => {
+  it("gère l'ajout, le retrait et le filtre possédés / manquants / souhaits", () => {
     const initial = ensemblePossessions([{ objet_id: "o1" }]);
+    const souhaits = ensembleSouhaits([{ objet_id: "o2" }]);
     expect(possedeObjet(initial, "o1")).toBe(true);
     expect(possedeObjet(initial, "o2")).toBe(false);
+    expect(souhaiteObjet(souhaits, "o2")).toBe(true);
+    expect(souhaiteObjet(souhaits, "o1")).toBe(false);
 
     const avec = avecObjet(initial, "o2", true);
     expect(possedeObjet(avec, "o2")).toBe(true);
@@ -40,13 +45,18 @@ describe("collection dragonball-db", () => {
     const sans = avecObjet(avec, "o1", false);
     expect(possedeObjet(sans, "o1")).toBe(false);
 
-    const objets = [objet("o1"), objet("o2")];
+    const objets = [objet("o1"), objet("o2"), objet("o3")];
     expect(
-      filtrerCollection(objets, "possedes", initial).map((o) => o.id),
+      filtrerCollection(objets, "possedes", initial, souhaits).map((o) => o.id),
     ).toEqual(["o1"]);
     expect(
-      filtrerCollection(objets, "manquants", initial).map((o) => o.id),
+      filtrerCollection(objets, "manquants", initial, souhaits).map(
+        (o) => o.id,
+      ),
+    ).toEqual(["o2", "o3"]);
+    expect(
+      filtrerCollection(objets, "souhaits", initial, souhaits).map((o) => o.id),
     ).toEqual(["o2"]);
-    expect(filtrerCollection(objets, null, initial)).toHaveLength(2);
+    expect(filtrerCollection(objets, null, initial, souhaits)).toHaveLength(3);
   });
 });

@@ -19,6 +19,7 @@
   --color-erreur-fond: #fff5f5;
   --color-erreur-bordure: #f1c4c4;
   --color-possede: #1e7a3c;
+  --color-souhait: #b8255f;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-titre: var(--font-space-grotesk), var(--font-inter), sans-serif;
 }
@@ -42,6 +43,7 @@
     --color-erreur-fond: #3a2124;
     --color-erreur-bordure: #6a3537;
     --color-possede: #2f9e55;
+    --color-souhait: #f472b6;
     color-scheme: dark;
   }
 }
@@ -64,6 +66,7 @@
   --color-erreur-fond: #3a2124;
   --color-erreur-bordure: #6a3537;
   --color-possede: #2f9e55;
+  --color-souhait: #f472b6;
   color-scheme: dark;
 }
 

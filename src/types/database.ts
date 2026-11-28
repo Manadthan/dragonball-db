@@ -125,6 +125,33 @@ export type Database = {
         };
         Relationships: [];
       };
+      souhaits: {
+        Row: {
+          cree_le: string;
+          objet_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          cree_le?: string;
+          objet_id: string;
+          user_id?: string;
+        };
+        Update: {
+          cree_le?: string;
+          objet_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "souhaits_objet_id_fkey";
+            columns: ["objet_id"];
+            isOneToOne: false;
+            referencedRelation: "objets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;

@@ -9,7 +9,7 @@ import {
   type ObjetCatalogue,
 } from "./types";
 
-export type FiltreCollection = "possedes" | "manquants";
+export type FiltreCollection = "possedes" | "manquants" | "souhaits";
 
 export type FiltresCatalogue = {
   categorie: CategorieObjet | null;
@@ -66,7 +66,10 @@ export function filtresDepuisParametres(recherche: string): FiltresCatalogue {
     edition: params.get("edition")?.trim() || null,
     annee: annee && /^\d{4}$/.test(annee) ? annee : null,
     q: params.get("q")?.trim() ?? "",
-    collection: col === "possedes" || col === "manquants" ? col : null,
+    collection:
+      col === "possedes" || col === "manquants" || col === "souhaits"
+        ? col
+        : null,
     tri: estTriCatalogue(triBrut) ? triBrut : TRI_PAR_DEFAUT,
   };
 }

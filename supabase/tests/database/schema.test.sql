@@ -1,11 +1,12 @@
 -- Tests pgTAP du socle Dragon Ball DB (schéma dédié `dragonball`) : tables, droits, RLS et possessions privées.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(20);
+select plan(27);
 
 select has_table('dragonball', 'objets', 'table dragonball.objets');
 select has_table('dragonball', 'profils', 'table dragonball.profils');
 select has_table('dragonball', 'possessions', 'table dragonball.possessions');
+select has_table('dragonball', 'souhaits', 'table dragonball.souhaits');
 select is((select count(*)::int from dragonball.objets), 630, '630 objets (5 de départ + 103 DVD individuels + 204 livres Glénat + 252 Jump Comics Japon + 25 Jump Remix + 41 guides et artbooks Japon)');
 select is(
   (select count(*)::int from dragonball.objets where edition = 'DVD individuels' and editeur = 'Pony Canyon'),
@@ -77,22 +78,47 @@ select throws_ok(
   '23514', null, 'lien_officiel exige http(s)://'
 );
 
--- Un autre compte ne peut ni voir les possessions du propriétaire ni modifier le catalogue.
+-- Le propriétaire ajoute l'objet en liste de souhaits : cela retire automatiquement sa possession.
+select lives_ok(
+  $$insert into dragonball.souhaits (objet_id) select id from dragonball.objets where slug = 'dragon-ball-tome-1-glenat'$$,
+  'le propriétaire ajoute un objet en liste de souhaits'
+);
+select is_empty('select * from dragonball.possessions', 'ajouter en liste de souhaits retire la possession');
+select throws_ok(
+  $$insert into dragonball.souhaits (objet_id) select id from dragonball.objets where slug = 'dragon-ball-tome-1-glenat'$$,
+  '23505', null, 'un objet ne s''ajoute qu''une fois en liste de souhaits'
+);
+-- Re-cocher « Je l'ai » retire automatiquement de la liste de souhaits.
+select lives_ok(
+  $$insert into dragonball.possessions (objet_id) select id from dragonball.objets where slug = 'dragon-ball-tome-1-glenat'$$,
+  're-cocher un objet fonctionne'
+);
+select is_empty('select * from dragonball.souhaits', 'cocher un objet le retire de la liste de souhaits');
+-- Un second objet reste en liste de souhaits pour tester l'isolation RLS.
+insert into dragonball.souhaits (objet_id)
+  select id from dragonball.objets where slug = 'dragon-ball-daima-blu-ray-fr';
+
+-- Un autre compte ne peut ni voir les possessions/souhaits du propriétaire ni modifier le catalogue.
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-0000000000b2", "role": "authenticated"}';
 select is_empty('select * from dragonball.possessions', 'un autre compte ne voit pas les possessions');
+select is_empty('select * from dragonball.souhaits', 'un autre compte ne voit pas les souhaits');
 select throws_ok(
   $$insert into dragonball.objets (slug, categorie, ere, marche, titre)
     values ('objet-interdit', 'carte', 'dbs', 'JAP', 'Interdit')$$,
   '42501', null, 'un collectionneur ne peut pas écrire dans objets'
 );
 
--- Un visiteur voit le catalogue public mais ne peut pas lire les possessions.
+-- Un visiteur voit le catalogue public mais ne peut pas lire les possessions ni les souhaits.
 set local role anon;
 set local request.jwt.claims = '{"role": "anon"}';
 select is((select count(*)::int from dragonball.objets), 631, 'un visiteur lit le catalogue public');
 select throws_ok(
   $$select * from dragonball.possessions$$,
   '42501', null, 'un visiteur n''a aucun accès à dragonball.possessions'
+);
+select throws_ok(
+  $$select * from dragonball.souhaits$$,
+  '42501', null, 'un visiteur n''a aucun accès à dragonball.souhaits'
 );
 
 select * from finish();

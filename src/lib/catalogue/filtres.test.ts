@@ -91,6 +91,10 @@ describe("filtres URL dragonball-db", () => {
     const fTrie = filtresDepuisParametres("?categorie=video&tri=recents");
     expect(fTrie.tri).toBe("recents");
     expect(versParametres(fTrie)).toBe("?categorie=video&tri=recents");
+
+    const fSouhaits = filtresDepuisParametres("?collection=souhaits");
+    expect(fSouhaits.collection).toBe("souhaits");
+    expect(versParametres(fSouhaits)).toBe("?collection=souhaits");
   });
 
   it("ignore les valeurs inconnues", () => {
