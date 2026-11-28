@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { JaquetteObjet } from "@/components/JaquetteObjet";
+import { ZoomGrille } from "@/components/ZoomGrille";
 import {
   anneesProposees,
   editeursProposes,
@@ -25,6 +26,14 @@ import {
   MARCHES,
   type ObjetCatalogue,
 } from "@/lib/catalogue/types";
+import {
+  CLASSES_GRILLE,
+  TAILLES_JAQUETTE,
+  ZOOM_PAR_DEFAUT,
+  abonnerZoom,
+  enregistrerZoom,
+  lireZoom,
+} from "@/lib/catalogue/zoom";
 import {
   filtrerCollection,
   possedeObjet,
@@ -65,6 +74,13 @@ export function Catalogue({ objets }: { objets: ObjetCatalogue[] }) {
   );
 
   const [limite, setLimite] = useState(TAILLE_LOT);
+  const zoom = useSyncExternalStore(
+    abonnerZoom,
+    lireZoom,
+    () => ZOOM_PAR_DEFAUT,
+  );
+  const compact = zoom === "compact";
+  const grand = zoom === "grand";
   const collection = useCollection();
   const connecte = collection.connecte === true;
 
@@ -270,29 +286,32 @@ export function Catalogue({ objets }: { objets: ObjetCatalogue[] }) {
         )}
       </div>
 
-      {/* Tri + compteur + réinitialisation */}
+      {/* Tri + zoom + compteur + réinitialisation */}
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-        <div className="flex items-center gap-2">
-          <label
-            htmlFor="tri-catalogue"
-            className="text-xs font-medium text-texte-doux"
-          >
-            Tri
-          </label>
-          <select
-            id="tri-catalogue"
-            value={filtres.tri}
-            onChange={(e) =>
-              appliquer({ tri: e.currentTarget.value as TriCatalogue })
-            }
-            className="h-10 rounded-lg border border-champ bg-carte px-2.5 text-xs font-medium text-texte"
-          >
-            {OPTIONS_TRI.map((opt) => (
-              <option key={opt.valeur} value={opt.valeur}>
-                {opt.libelle}
-              </option>
-            ))}
-          </select>
+        <div className="flex flex-1 items-center justify-between gap-2 sm:flex-initial sm:justify-start">
+          <div className="flex items-center gap-2">
+            <label
+              htmlFor="tri-catalogue"
+              className="text-xs font-medium text-texte-doux"
+            >
+              Tri
+            </label>
+            <select
+              id="tri-catalogue"
+              value={filtres.tri}
+              onChange={(e) =>
+                appliquer({ tri: e.currentTarget.value as TriCatalogue })
+              }
+              className="h-10 rounded-lg border border-champ bg-carte px-2.5 text-xs font-medium text-texte"
+            >
+              {OPTIONS_TRI.map((opt) => (
+                <option key={opt.valeur} value={opt.valeur}>
+                  {opt.libelle}
+                </option>
+              ))}
+            </select>
+          </div>
+          <ZoomGrille niveau={zoom} surChangement={enregistrerZoom} />
         </div>
 
         <div className="flex items-center gap-3 text-xs text-texte-discret">
@@ -312,14 +331,14 @@ export function Catalogue({ objets }: { objets: ObjetCatalogue[] }) {
         </div>
       </div>
 
-      {/* Grille mobile-first (2 colonnes sur iPhone 12 mini) */}
+      {/* Grille mobile-first (1 / 2 / 3 colonnes sur iPhone 12 mini selon le zoom) */}
       {affiches.length === 0 ? (
         <p className="rounded-xl border border-bordure bg-carte p-6 text-center text-sm text-texte-doux">
           Aucun objet ne correspond à ces filtres.
         </p>
       ) : (
         <>
-          <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+          <ul data-zoom={zoom} className={CLASSES_GRILLE[zoom]}>
             {visibles.map((objet) => {
               const possede =
                 connecte && possedeObjet(collection.possessions, objet.id);
@@ -329,17 +348,25 @@ export function Catalogue({ objets }: { objets: ObjetCatalogue[] }) {
                 <li key={objet.id}>
                   <Link
                     href={`/objets/${objet.slug}`}
-                    className="flex h-full flex-col gap-2 rounded-xl border border-bordure bg-carte p-2.5 hover:border-accent"
+                    className={`flex h-full flex-col border border-bordure bg-carte hover:border-accent ${
+                      compact
+                        ? "gap-1 rounded-lg p-1.5"
+                        : grand
+                          ? "gap-2.5 rounded-xl p-3"
+                          : "gap-2 rounded-xl p-2.5"
+                    }`}
                   >
                     <div className="relative overflow-hidden rounded-lg">
                       <JaquetteObjet
                         objet={objet}
-                        sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 230px"
+                        sizes={TAILLES_JAQUETTE[zoom]}
                       />
                       {possede && (
                         <span
                           data-testid="coche-possede"
-                          className="absolute top-0 right-0 size-12 bg-possede text-white [clip-path:polygon(0_0,100%_0,100%_100%)]"
+                          className={`absolute top-0 right-0 bg-possede text-white [clip-path:polygon(0_0,100%_0,100%_100%)] ${
+                            compact ? "size-9" : "size-12"
+                          }`}
                         >
                           <svg
                             className="absolute top-[12%] right-[12%] size-[46%]"
@@ -357,23 +384,55 @@ export function Catalogue({ objets }: { objets: ObjetCatalogue[] }) {
                         </span>
                       )}
                       {!possede && souhaite && (
-                        <span className="absolute top-1.5 right-1.5 rounded-md bg-souhait px-1.5 py-0.5 text-[10px] font-bold text-inverse shadow-sm">
+                        <span
+                          className={`absolute bg-souhait font-bold text-inverse shadow-sm ${
+                            compact
+                              ? "top-1 right-1 rounded px-1 py-0.5 text-[9px]"
+                              : "top-1.5 right-1.5 rounded-md px-1.5 py-0.5 text-[10px]"
+                          }`}
+                        >
                           ★ Souhait
                         </span>
                       )}
                     </div>
-                    <div className="flex flex-wrap items-center gap-1">
-                      <span className="rounded bg-surface px-1.5 py-0.5 text-[10px] font-semibold text-texte-doux">
+                    <div
+                      className={`flex flex-wrap items-center ${compact ? "gap-0.5" : "gap-1"}`}
+                    >
+                      <span
+                        className={`rounded bg-surface font-semibold text-texte-doux ${
+                          compact
+                            ? "px-1 py-0.5 text-[9px]"
+                            : "px-1.5 py-0.5 text-[10px]"
+                        }`}
+                      >
                         {libelleEre(objet.ere)}
                       </span>
-                      <span className="rounded bg-surface px-1.5 py-0.5 text-[10px] font-semibold text-texte-doux">
+                      <span
+                        className={`rounded bg-surface font-semibold text-texte-doux ${
+                          compact
+                            ? "px-1 py-0.5 text-[9px]"
+                            : "px-1.5 py-0.5 text-[10px]"
+                        }`}
+                      >
                         {objet.marche}
                       </span>
                     </div>
-                    <h2 className="font-titre text-sm leading-snug font-bold">
+                    <h2
+                      className={`font-titre font-bold ${
+                        compact
+                          ? "line-clamp-2 text-xs leading-tight"
+                          : grand
+                            ? "text-base leading-snug"
+                            : "text-sm leading-snug"
+                      }`}
+                    >
                       {objet.titre}
                     </h2>
-                    <p className="mt-auto text-[11px] text-texte-discret">
+                    <p
+                      className={`mt-auto text-texte-discret ${
+                        compact ? "truncate text-[10px]" : "text-[11px]"
+                      }`}
+                    >
                       {[objet.reference, objet.annee]
                         .filter(Boolean)
                         .join(" · ")}
