@@ -12,6 +12,11 @@ export const possedeObjet = (
   objetId: string,
 ) => possessions.has(objetId);
 
+export const ensembleSouhaits = ensemblePossessions;
+
+export const souhaiteObjet = (souhaits: ReadonlySet<string>, objetId: string) =>
+  souhaits.has(objetId);
+
 export function avecObjet(
   possessions: ReadonlySet<string>,
   objetId: string,
@@ -27,8 +32,12 @@ export function filtrerCollection(
   objets: readonly ObjetCatalogue[],
   filtre: FiltreCollection | null,
   possessions: ReadonlySet<string>,
+  souhaits: ReadonlySet<string> = new Set(),
 ): ObjetCatalogue[] {
   if (!filtre) return [...objets];
+  if (filtre === "souhaits") {
+    return objets.filter((o) => souhaiteObjet(souhaits, o.id));
+  }
   return objets.filter(
     (o) => possedeObjet(possessions, o.id) === (filtre === "possedes"),
   );
