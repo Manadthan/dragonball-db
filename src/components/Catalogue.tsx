@@ -356,20 +356,31 @@ export function Catalogue({ objets }: { objets: ObjetCatalogue[] }) {
                           : "gap-2 rounded-xl p-2.5"
                     }`}
                   >
-                    <div className="relative">
+                    <div className="relative overflow-hidden rounded-lg">
                       <JaquetteObjet
                         objet={objet}
                         sizes={TAILLES_JAQUETTE[zoom]}
                       />
                       {possede && (
                         <span
-                          className={`absolute bg-possede font-bold text-inverse shadow-sm ${
-                            compact
-                              ? "top-1 right-1 rounded px-1 py-0.5 text-[9px]"
-                              : "top-1.5 right-1.5 rounded-md px-1.5 py-0.5 text-[10px]"
+                          data-testid="coche-possede"
+                          className={`absolute top-0 right-0 bg-possede text-white [clip-path:polygon(0_0,100%_0,100%_100%)] ${
+                            compact ? "size-9" : "size-12"
                           }`}
                         >
-                          ✓ Je l&apos;ai
+                          <svg
+                            className="absolute top-[12%] right-[12%] size-[46%]"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="3.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M5 12l5 5 9-10" />
+                          </svg>
+                          <span className="sr-only">✓ Je l&apos;ai</span>
                         </span>
                       )}
                       {!possede && souhaite && (

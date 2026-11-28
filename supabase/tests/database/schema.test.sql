@@ -1,13 +1,13 @@
 -- Tests pgTAP du socle Dragon Ball DB (schéma dédié `dragonball`) : tables, droits, RLS et possessions privées.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(28);
+select plan(30);
 
 select has_table('dragonball', 'objets', 'table dragonball.objets');
 select has_table('dragonball', 'profils', 'table dragonball.profils');
 select has_table('dragonball', 'possessions', 'table dragonball.possessions');
 select has_table('dragonball', 'souhaits', 'table dragonball.souhaits');
-select is((select count(*)::int from dragonball.objets), 630, '630 objets (5 de départ + 103 DVD individuels + 204 livres Glénat + 252 Jump Comics Japon + 25 Jump Remix + 41 guides et artbooks Japon)');
+select is((select count(*)::int from dragonball.objets), 641, '641 objets (5 de départ + 103 DVD individuels + 11 nouveaux Dragon Box + 204 livres Glénat + 252 Jump Comics Japon + 25 Jump Remix + 41 guides et artbooks Japon)');
 select is(
   (select count(*)::int from dragonball.objets where edition = 'DVD individuels' and editeur = 'Pony Canyon'),
   86,
@@ -17,6 +17,16 @@ select is(
   (select count(*)::int from dragonball.objets where edition = 'DVD individuels' and editeur = 'Toei Video'),
   17,
   '17 DVD individuels Dragon Ball The Movies (Toei Video)'
+);
+select is(
+  (select count(*)::int from dragonball.objets where edition = 'Dragon Box' and marche = 'JAP'),
+  5,
+  '5 coffrets DVD Dragon Box japonais (DB, DBZ Vol. 1 & 2, DBGT, The Movies)'
+);
+select is(
+  (select count(*)::int from dragonball.objets where edition = 'Dragon Box' and marche = 'US'),
+  7,
+  '7 coffrets DVD Dragon Box Z américains (FUNimation Vol. 1 à 7)'
 );
 select is(
   (select count(*)::int from dragonball.objets where categorie = 'manga-livre' and editeur = 'Glénat'),
@@ -111,7 +121,7 @@ select throws_ok(
 -- Un visiteur voit le catalogue public mais ne peut pas lire les possessions ni les souhaits.
 set local role anon;
 set local request.jwt.claims = '{"role": "anon"}';
-select is((select count(*)::int from dragonball.objets), 631, 'un visiteur lit le catalogue public');
+select is((select count(*)::int from dragonball.objets), 642, 'un visiteur lit le catalogue public');
 select throws_ok(
   $$select * from dragonball.possessions$$,
   '42501', null, 'un visiteur n''a aucun accès à dragonball.possessions'

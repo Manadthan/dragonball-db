@@ -1,6 +1,6 @@
 // Import des jaquettes officielles pour les DVD japonais individuels Dragon Ball (26), Dragon Ball Z (49),
-// Dragon Ball GT (11) (Pony Canyon HD size=6, ~680×1000 px), Dragon Box, et Dragon Ball The Movies (17, Toei Video)
-// vers le bucket public `dragonball-visuels`.
+// Dragon Ball GT (11) (Pony Canyon HD size=6, ~680×1000 px) et Dragon Ball The Movies (17, Toei Video)
+// vers le bucket public `dragonball-visuels` (les coffrets Dragon Box sont gérés par `jaquettes-dragon-box.mjs`).
 //
 // Usages :
 //   node scripts/jaquettes-dbz-dvd.mjs --planche /dossier   (lecture seule : télécharge + planche contact)
@@ -222,6 +222,7 @@ async function ecrireEnBase(forcer) {
   const { data: objets, error } = await supabase
     .from("objets")
     .select("id, slug, reference, image_path")
+    .eq("edition", "DVD individuels")
     .in("editeur", ["Pony Canyon", "Toei Video"])
     .not("reference", "is", null)
     .order("numero", { ascending: true, nullsFirst: false })

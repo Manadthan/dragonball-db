@@ -97,5 +97,34 @@ describe("calculerSuivi", () => {
     expect(res.owned).toBe(1);
     expect(res.total).toBe(3);
     expect(res.url).toBe("https://dragonball-db.vercel.app/");
+    expect(res.items).toBeUndefined();
+  });
+
+  it("inclut le détail des items possédés et manquants quand ?items=1 est demandé", () => {
+    const res = calculerSuivi({
+      search:
+        "?categorie=video&ere=dbz&marche=jap&edition=DVD+individuels&items=1",
+      objets: OBJETS,
+      possessions,
+    });
+    expect(res.url).toBe(
+      "https://dragonball-db.vercel.app/?categorie=video&ere=dbz&marche=jap&edition=DVD+individuels",
+    );
+    expect(res.items).toEqual([
+      {
+        id: "o1",
+        title: "Dragon Ball Z — DVD #1",
+        imageUrl: "https://exemple.fr/dvd1-680.webp",
+        owned: true,
+        url: "https://dragonball-db.vercel.app/objets/dbz-dvd-jp-01",
+      },
+      {
+        id: "o2",
+        title: "Dragon Ball Z — DVD #2",
+        imageUrl: null,
+        owned: false,
+        url: "https://dragonball-db.vercel.app/objets/dbz-dvd-jp-02",
+      },
+    ]);
   });
 });

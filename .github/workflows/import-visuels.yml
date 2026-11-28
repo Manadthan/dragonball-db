@@ -41,13 +41,14 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - name: Importer les visuels manquants (DVD, Glénat, Jump Comics, Jump Remix, Guides & Artbooks Japon)
+      - name: Importer les visuels manquants (DVD, Dragon Box, Glénat, Jump Comics, Jump Remix, Guides & Artbooks Japon)
         run: |
           ARGS="--ecrire"
           if [ "${{ inputs.forcer }}" = "true" ]; then
             ARGS="--ecrire --forcer"
           fi
           node scripts/jaquettes-dbz-dvd.mjs $ARGS
+          node scripts/jaquettes-dragon-box.mjs $ARGS
           node scripts/jaquettes-glenat.mjs $ARGS
           node scripts/jaquettes-jump-comics.mjs $ARGS
           node scripts/jaquettes-jump-remix.mjs $ARGS
