@@ -73,3 +73,49 @@ test("le tri réordonne le catalogue et le bouton remonter en haut apparaît au 
     .toBe(0);
   await expect(boutonHaut).toBeHidden();
 });
+
+test("les boutons zoom et dézoom ajustent le nombre de colonnes et sont mémorisés", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const grille = page.locator("ul[data-zoom]");
+  const dezoom = page.getByRole("button", {
+    name: "Dézoomer la grille",
+    exact: true,
+  });
+  const zoom = page.getByRole("button", {
+    name: "Zoomer la grille",
+    exact: true,
+  });
+
+  const colonnes = () =>
+    grille.evaluate(
+      (ul) => getComputedStyle(ul).gridTemplateColumns.split(" ").length,
+    );
+
+  await expect(grille).toHaveAttribute("data-zoom", "normal");
+  expect(await colonnes()).toBe(2);
+  await expect(dezoom).toBeEnabled();
+  await expect(zoom).toBeEnabled();
+
+  await dezoom.click();
+  await expect(grille).toHaveAttribute("data-zoom", "compact");
+  expect(await colonnes()).toBe(3);
+  await expect(dezoom).toBeDisabled();
+  await expect(zoom).toBeEnabled();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(375);
+
+  await page.reload();
+  await expect(grille).toHaveAttribute("data-zoom", "compact");
+  expect(await colonnes()).toBe(3);
+
+  await zoom.click();
+  await zoom.click();
+  await expect(grille).toHaveAttribute("data-zoom", "grand");
+  expect(await colonnes()).toBe(1);
+  await expect(zoom).toBeDisabled();
+  await expect(dezoom).toBeEnabled();
+});
