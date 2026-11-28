@@ -331,14 +331,29 @@ export function Catalogue({ objets }: { objets: ObjetCatalogue[] }) {
                     href={`/objets/${objet.slug}`}
                     className="flex h-full flex-col gap-2 rounded-xl border border-bordure bg-carte p-2.5 hover:border-accent"
                   >
-                    <div className="relative">
+                    <div className="relative overflow-hidden rounded-lg">
                       <JaquetteObjet
                         objet={objet}
                         sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 230px"
                       />
                       {possede && (
-                        <span className="absolute top-1.5 right-1.5 rounded-md bg-possede px-1.5 py-0.5 text-[10px] font-bold text-inverse shadow-sm">
-                          ✓ Je l&apos;ai
+                        <span
+                          data-testid="coche-possede"
+                          className="absolute top-0 right-0 size-12 bg-possede text-white [clip-path:polygon(0_0,100%_0,100%_100%)]"
+                        >
+                          <svg
+                            className="absolute top-[12%] right-[12%] size-[46%]"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="3.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M5 12l5 5 9-10" />
+                          </svg>
+                          <span className="sr-only">✓ Je l&apos;ai</span>
                         </span>
                       )}
                       {!possede && souhaite && (

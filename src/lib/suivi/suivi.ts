@@ -5,6 +5,7 @@ import {
   filtresDepuisParametres,
   versParametres,
 } from "@/lib/catalogue/filtres";
+import { trierObjets } from "@/lib/catalogue/tri";
 import {
   libelleCategorie,
   libelleEre,
@@ -16,6 +17,14 @@ import { possedeObjet } from "@/lib/collection/collection";
 export const NOM_SITE = "Dragon Ball DB";
 export const URL_SITE_DEFAUT = "https://dragonball-db.vercel.app";
 
+export type ItemSuivi = {
+  id: string;
+  title: string;
+  imageUrl: string | null;
+  owned: boolean;
+  url: string;
+};
+
 export type ReponseSuivi = {
   source: "dragonball-db";
   owned: number;
@@ -23,6 +32,7 @@ export type ReponseSuivi = {
   coverUrl: string | null;
   suggestedTitle: string;
   url: string;
+  items?: ItemSuivi[];
 };
 
 /** Vérifie l'en-tête `Authorization: Bearer <jeton>` en temps constant (`timingSafeEqual`). */
@@ -45,14 +55,20 @@ export function calculerSuivi({
   objets,
   possessions,
   urlSite = URL_SITE_DEFAUT,
+  inclureItems,
 }: {
   search: string;
   objets: readonly ObjetCatalogue[];
   possessions: ReadonlySet<string>;
   urlSite?: string;
+  /** Retourne aussi le détail de chaque item filtré (utilisé pour le partage lecture seule). */
+  inclureItems?: boolean;
 }): ReponseSuivi {
   const filtres = { ...filtresDepuisParametres(search), collection: null };
-  const filtresActifs = filtrerObjets(objets, filtres);
+  const filtresActifs = trierObjets(
+    filtrerObjets(objets, filtres),
+    filtres.tri,
+  );
   const total = filtresActifs.length;
   const owned = filtresActifs.filter((o) =>
     possedeObjet(possessions, o.id),
@@ -76,7 +92,10 @@ export function calculerSuivi({
   const query = versParametres(filtres);
   const url = `${base}/${query}`;
 
-  return {
+  const avecItems =
+    inclureItems ?? new URLSearchParams(search).get("items") === "1";
+
+  const reponse: ReponseSuivi = {
     source: "dragonball-db",
     owned,
     total,
@@ -84,4 +103,14 @@ export function calculerSuivi({
     suggestedTitle,
     url,
   };
+  if (avecItems) {
+    reponse.items = filtresActifs.map((o) => ({
+      id: o.id,
+      title: o.titre,
+      imageUrl: o.imageUrl,
+      owned: possedeObjet(possessions, o.id),
+      url: `${base}/objets/${o.slug}`,
+    }));
+  }
+  return reponse;
 }
