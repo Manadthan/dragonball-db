@@ -1,0 +1,148 @@
+{
+  "dbz-dragon-box-dvd-jap": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/dbox_z1/large/dragon_box.png",
+        "crop": { "left": 495, "top": 0, "width": 305, "height": 420 }
+      },
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/dbox_z1/box_front.jpg"
+      }
+    ]
+  },
+  "dbz-dragon-box-vol-2-dvd-jap": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/dbox_z2/large/dragon_box.png",
+        "crop": { "left": 495, "top": 0, "width": 305, "height": 420 }
+      },
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/dbox_z2/box_front.jpg"
+      }
+    ]
+  },
+  "db-dragon-box-dvd-jap": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/dbox/large/dragon_box.png",
+        "crop": { "left": 495, "top": 0, "width": 305, "height": 420 }
+      },
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/dbox/box_front.jpg"
+      }
+    ]
+  },
+  "dbgt-dragon-box-dvd-jap": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/dbox_gt/large/dragon_box.png",
+        "crop": { "left": 399, "top": 0, "width": 306, "height": 420 }
+      }
+    ]
+  },
+  "db-movies-dragon-box-dvd-jap": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/dbox_movies/large/dragon_box.png",
+        "crop": { "left": 374, "top": 0, "width": 306, "height": 420 }
+      },
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/dbox_movies/box_front.jpg"
+      },
+      {
+        "url": "https://www.toei-video.co.jp/images/jackets/DSTD02536.jpg"
+      }
+    ]
+  },
+  "dbz-dragon-box-vol-1-dvd-us": {
+    "sources": [
+      {
+        "url": "https://images.static-bluray.com/movies/dvdcovers/14469_front.jpg"
+      },
+      {
+        "url": "https://images.static-bluray.com/movies/dvdcovers/14469_large.jpg"
+      },
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/na/dbz_tv/dbox/01.jpg"
+      }
+    ]
+  },
+  "dbz-dragon-box-vol-2-dvd-us": {
+    "sources": [
+      {
+        "url": "https://images.static-bluray.com/movies/dvdcovers/19669_front.jpg"
+      },
+      {
+        "url": "https://images.static-bluray.com/movies/dvdcovers/19669_large.jpg"
+      },
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/na/dbz_tv/dbox/02.jpg"
+      }
+    ]
+  },
+  "dbz-dragon-box-vol-3-dvd-us": {
+    "sources": [
+      {
+        "url": "https://images.static-bluray.com/movies/dvdcovers/14483_front.jpg"
+      },
+      {
+        "url": "https://images.static-bluray.com/movies/dvdcovers/14483_large.jpg"
+      },
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/na/dbz_tv/dbox/03.jpg"
+      }
+    ]
+  },
+  "dbz-dragon-box-vol-4-dvd-us": {
+    "sources": [
+      {
+        "url": "https://images.static-bluray.com/movies/dvdcovers/14485_front.jpg"
+      },
+      {
+        "url": "https://images.static-bluray.com/movies/dvdcovers/14485_large.jpg"
+      },
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/na/dbz_tv/dbox/04.jpg"
+      }
+    ]
+  },
+  "dbz-dragon-box-vol-5-dvd-us": {
+    "sources": [
+      {
+        "url": "https://images.static-bluray.com/movies/dvdcovers/14473_front.jpg"
+      },
+      {
+        "url": "https://images.static-bluray.com/movies/dvdcovers/14473_large.jpg"
+      },
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/na/dbz_tv/dbox/05.jpg"
+      }
+    ]
+  },
+  "dbz-dragon-box-vol-6-dvd-us": {
+    "sources": [
+      {
+        "url": "https://images.static-bluray.com/movies/dvdcovers/14449_front.jpg"
+      },
+      {
+        "url": "https://images.static-bluray.com/movies/dvdcovers/14449_large.jpg"
+      },
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/na/dbz_tv/dbox/06.jpg"
+      }
+    ]
+  },
+  "dbz-dragon-box-vol-7-dvd-us": {
+    "sources": [
+      {
+        "url": "https://images.static-bluray.com/movies/dvdcovers/14441_front.jpg"
+      },
+      {
+        "url": "https://images.static-bluray.com/movies/dvdcovers/14441_large.jpg"
+      },
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/na/dbz_tv/dbox/07.jpg"
+      }
+    ]
+  }
+}
