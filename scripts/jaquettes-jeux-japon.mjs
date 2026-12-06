@@ -74,7 +74,13 @@ async function telechargerJaquette(slug, source) {
       if (essai < 3) await pause(1000 * essai);
       continue;
     }
-    const octets = Buffer.from(await res.arrayBuffer());
+    let octets = Buffer.from(await res.arrayBuffer());
+    if (source.rognerBlanc) {
+      octets = await sharp(octets)
+        .trim({ background: "#ffffff", threshold: 20 })
+        .png()
+        .toBuffer();
+    }
     const meta = await sharp(octets)
       .metadata()
       .catch(() => null);

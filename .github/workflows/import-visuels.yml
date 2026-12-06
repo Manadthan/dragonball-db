@@ -10,6 +10,11 @@ on:
     workflows: ["Déploiement du schéma"]
     types: [completed]
     branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - "scripts/data/jeux-japon-couvertures.json"
+      - "scripts/jaquettes-jeux-japon.mjs"
   workflow_dispatch:
     inputs:
       forcer:
@@ -27,7 +32,7 @@ permissions:
 jobs:
   import-visuels:
     name: Publier les visuels manquants dans dragonball-visuels
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
