@@ -12,12 +12,15 @@
 
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { createClient } from "@supabase/supabase-js";
 import sharp from "sharp";
 
 const BUCKET = "dragonball-visuels";
 const TAILLES = [300, 680];
 const FORMAT_PCBC = /^PCBC-(\d{5})$/i;
+// DVD Dragon Ball Pony Canyon (#1 à #26, PCBC-51141..51166) : 23/26 comportent une marge crème/blanc-jaune.
+const FORMAT_PCBC_DB = /^PCBC-511(?:4[1-9]|5\d|6[0-6])$/i;
 const FORMAT_DSTD_MOVIE = /^DSTD-0(78(?:5[1-9]|6[0-7]))$/i;
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -97,9 +100,7 @@ async function resoudreConfigSupabase() {
       },
     );
     if (!res.ok) {
-      throw new Error(
-        `API Management Supabase (api-keys) HTTP ${res.status}`,
-      );
+      throw new Error(`API Management Supabase (api-keys) HTTP ${res.status}`);
     }
     const cles = await res.json();
     const cle =
@@ -119,8 +120,89 @@ async function resoudreConfigSupabase() {
   return { url, secretKey };
 }
 
+// Retire la marge crème/blanc-jaune présente sur les scans Pony Canyon de certains DVD Dragon Ball
+// (haut, droite, bas ; et parfois 1–2 px de bordure grise de scan). Laisse les jaquettes plein cadre intactes.
+export async function rognerBordureCreme(octets) {
+  const { data, info } = await sharp(octets)
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const { width: w, height: h, channels: ch } = info;
+  const maxVert = Math.floor(h * 0.06);
+  const maxHoriz = Math.floor(w * 0.06);
+  const x0 = Math.floor(w * 0.1);
+  const x1 = Math.floor(w * 0.9);
+  const y0 = Math.floor(h * 0.1);
+  const y1 = Math.floor(h * 0.9);
+
+  const estCreme = (r, g, b) => r >= 205 && g >= 195 && b >= 135;
+  const estBordNeutre = (r, g, b) => Math.max(r, g, b) - Math.min(r, g, b) < 45;
+
+  const fractionLigne = (y, pred) => {
+    let n = 0;
+    for (let x = x0; x < x1; x++) {
+      const i = (y * w + x) * ch;
+      if (pred(data[i], data[i + 1], data[i + 2])) n++;
+    }
+    return n / (x1 - x0);
+  };
+
+  const fractionColonne = (x, pred) => {
+    let n = 0;
+    for (let y = y0; y < y1; y++) {
+      const i = (y * w + x) * ch;
+      if (pred(data[i], data[i + 1], data[i + 2])) n++;
+    }
+    return n / (y1 - y0);
+  };
+
+  const mesurerBord = (limite, fraction) => {
+    let lignesCreme = 0;
+    for (let d = 0; d < limite; d++) {
+      if (fraction(d, estCreme) >= 0.7) lignesCreme++;
+    }
+    if (lignesCreme < 5) return 0;
+
+    let d = 0;
+    while (d < limite) {
+      if (fraction(d, estCreme) >= 0.6) {
+        d++;
+      } else if (d < 4 && fraction(d, estBordNeutre) >= 0.6) {
+        d++;
+      } else {
+        break;
+      }
+    }
+    return d > 0 ? d + 1 : 0;
+  };
+
+  const top = mesurerBord(maxVert, (d, p) => fractionLigne(d, p));
+  const bottom = mesurerBord(maxVert, (d, p) => fractionLigne(h - 1 - d, p));
+  let left = mesurerBord(maxHoriz, (d, p) => fractionColonne(d, p));
+  const right = mesurerBord(maxHoriz, (d, p) => fractionColonne(w - 1 - d, p));
+
+  if ((top > 0 || bottom > 0 || right > 0) && left === 0) {
+    while (left < 4 && fractionColonne(left, estBordNeutre) >= 0.6) {
+      left++;
+    }
+  }
+
+  if (left === 0 && top === 0 && right === 0 && bottom === 0) {
+    return { octets, width: w, height: h };
+  }
+
+  const cw = w - left - right;
+  const chH = h - top - bottom;
+  const rognee = await sharp(octets)
+    .extract({ left, top, width: cw, height: chH })
+    .png()
+    .toBuffer();
+  return { octets: rognee, width: cw, height: chH };
+}
+
 async function telechargerHd(reference) {
-  const spec = urlsJaquetteDvd(reference);
+  const ref = (reference ?? "").trim().toUpperCase();
+  const spec = urlsJaquetteDvd(ref);
   if (!spec) throw new Error(`Référence DVD non reconnue : ${reference}`);
   let dernierErreur = "aucune source";
   for (const url of spec.urls) {
@@ -132,7 +214,9 @@ async function telechargerHd(reference) {
       continue;
     }
     const octets = Buffer.from(await res.arrayBuffer());
-    const meta = await sharp(octets).metadata().catch(() => null);
+    const meta = await sharp(octets)
+      .metadata()
+      .catch(() => null);
     if (
       !meta?.width ||
       !meta?.height ||
@@ -141,6 +225,9 @@ async function telechargerHd(reference) {
     ) {
       dernierErreur = `dimensions insuffisantes ${meta?.width}×${meta?.height} (${url})`;
       continue;
+    }
+    if (FORMAT_PCBC_DB.test(ref)) {
+      return await rognerBordureCreme(octets);
     }
     return { octets, width: meta.width, height: meta.height };
   }
@@ -279,14 +366,19 @@ async function ecrireEnBase(forcer) {
   console.log(`Terminé : ${importees} jaquette(s) publiée(s) dans ${BUCKET}.`);
 }
 
-const dossierPlanche = option("--planche");
-if (dossierPlanche) {
-  await genererPlanche(dossierPlanche);
-} else if (process.argv.includes("--ecrire")) {
-  await ecrireEnBase(process.argv.includes("--forcer"));
-} else {
-  console.error(
-    "Usage : node scripts/jaquettes-dbz-dvd.mjs --planche <dossier> | --ecrire [--forcer]",
-  );
-  process.exit(1);
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  const dossierPlanche = option("--planche");
+  if (dossierPlanche) {
+    await genererPlanche(dossierPlanche);
+  } else if (process.argv.includes("--ecrire")) {
+    await ecrireEnBase(process.argv.includes("--forcer"));
+  } else {
+    console.error(
+      "Usage : node scripts/jaquettes-dbz-dvd.mjs --planche <dossier> | --ecrire [--forcer]",
+    );
+    process.exit(1);
+  }
 }
