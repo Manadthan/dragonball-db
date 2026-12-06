@@ -218,5 +218,162 @@
   "db-heroes-ultimate-mission-x-3ds-jp": {
     "url": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_3DS/master/Named_Boxarts/Dragon%20Ball%20Heroes%20-%20Ultimate%20Mission%20X%20%28Japan%29.png",
     "source": "libretro-thumbnails/Nintendo_-_Nintendo_3DS"
+  },
+  "dbz-shin-saiyajin-chikyu-hen-playdia-jp": {
+    "url": "https://cdn.suruga-ya.jp/database/pics_webp/game/148000120.jpg.webp",
+    "source": "suruga-ya"
+  },
+  "dbz-shin-saiyajin-uchu-hen-playdia-jp": {
+    "url": "https://cdn.suruga-ya.jp/database/pics_webp/game/148000114.jpg.webp",
+    "source": "suruga-ya"
+  },
+  "dbz-anime-designer-pippin-jp": {
+    "url": "https://static.mercdn.net/item/detail/orig/photos/m77479101773_1.jpg",
+    "source": "mercari-jp"
+  },
+  "dbz-shin-budokai-psp-jp": {
+    "url": "https://cdn.suruga-ya.jp/database/pics_webp/game/177000137.jpg.webp",
+    "source": "suruga-ya"
+  },
+  "db-tag-vs-psp-jp": {
+    "url": "https://cdn.suruga-ya.jp/database/pics_webp/game/177001679.jpg.webp",
+    "source": "suruga-ya"
+  },
+  "dbz-burst-limit-ps3-jp": {
+    "url": "https://cdn.suruga-ya.jp/database/pics_webp/game/103000127.jpg.webp",
+    "source": "suruga-ya"
+  },
+  "dbz-burst-limit-x360-jp": {
+    "url": "https://shop.r10s.jp/book/cabinet/4988/4988648604674.jpg",
+    "source": "rakuten-books"
+  },
+  "db-raging-blast-ps3-jp": {
+    "url": "https://cdn.suruga-ya.jp/database/pics_webp/game/103000390.jpg.webp",
+    "source": "suruga-ya"
+  },
+  "db-raging-blast-x360-jp": {
+    "url": "https://shop.r10s.jp/book/cabinet/4988/4988648689619.jpg",
+    "source": "rakuten-books"
+  },
+  "db-raging-blast-2-ps3-jp": {
+    "url": "https://cdn.suruga-ya.jp/database/pics_webp/game/103000740.jpg.webp",
+    "source": "suruga-ya"
+  },
+  "db-raging-blast-2-x360-jp": {
+    "url": "https://shop.r10s.jp/book/cabinet/4988/4988648754379.jpg",
+    "source": "rakuten-books"
+  },
+  "db-ultimate-blast-ps3-jp": {
+    "url": "https://shop.r10s.jp/book/cabinet/4460/4582224494460.jpg",
+    "source": "rakuten-books"
+  },
+  "db-ultimate-blast-x360-jp": {
+    "url": "https://cdn.suruga-ya.jp/database/pics_webp/game/101001484.jpg.webp",
+    "source": "suruga-ya"
+  },
+  "dbz-battle-of-z-ps3-jp": {
+    "url": "https://cdn.suruga-ya.jp/database/pics_webp/game/103002680.jpg.webp",
+    "source": "suruga-ya"
+  },
+  "dbz-battle-of-z-x360-jp": {
+    "url": "https://shop.r10s.jp/book/cabinet/8319/4988648958319.jpg",
+    "source": "rakuten-books"
+  },
+  "dbz-battle-of-z-vita-jp": {
+    "url": "https://cdn.suruga-ya.jp/database/pics_webp/game/105000319.jpg.webp",
+    "source": "suruga-ya"
+  },
+  "db-xenoverse-ps3-jp": {
+    "url": "https://cdn.suruga-ya.jp/database/pics_webp/game/103003586.jpg.webp",
+    "source": "suruga-ya",
+    "rognerBlanc": true
+  },
+  "db-xenoverse-ps4-jp": {
+    "url": "https://image.yodobashi.com/product/100/000/001/002/524/579/100000001002524579_10204_003.jpg",
+    "source": "yodobashi",
+    "rognerBlanc": true
+  },
+  "db-xenoverse-x360-jp": {
+    "url": "https://cdn.suruga-ya.jp/database/pics_webp/game/101003030.jpg.webp",
+    "source": "suruga-ya"
+  },
+  "db-xenoverse-xone-jp": {
+    "url": "https://image.yodobashi.com/product/100/000/001/002/527/654/100000001002527654_10204_002.jpg",
+    "source": "yodobashi",
+    "rognerBlanc": true
+  },
+  "db-xenoverse-2-ps4-jp": {
+    "url": "https://cdn.suruga-ya.jp/database/pics_webp/game/107001402.jpg.webp",
+    "source": "suruga-ya"
+  },
+  "db-xenoverse-2-switch-jp": {
+    "url": "https://shop.r10s.jp/book/cabinet/6897/4573173316897.jpg",
+    "source": "rakuten-books"
+  },
+  "db-fighterz-ps4-jp": {
+    "url": "https://shop.r10s.jp/book/cabinet/4968/4573173344968.jpg",
+    "source": "rakuten-books"
+  },
+  "db-fighterz-xone-jp": {
+    "url": "https://image.yodobashi.com/product/100/000/001/003/722/963/100000001003722963_10204.jpg",
+    "source": "yodobashi",
+    "rognerBlanc": true
+  },
+  "db-fighterz-switch-jp": {
+    "url": "https://cdn.suruga-ya.jp/database/pics_webp/game/109000266.jpg.webp",
+    "source": "suruga-ya"
+  },
+  "super-db-heroes-world-mission-switch-jp": {
+    "url": "https://shop.r10s.jp/book/cabinet/4975/4573173344975.jpg",
+    "source": "rakuten-books"
+  },
+  "dbz-kakarot-ps4-jp": {
+    "url": "https://cdn.suruga-ya.jp/database/pics_webp/game/107003326.jpg.webp",
+    "source": "suruga-ya"
+  },
+  "dbz-kakarot-xone-jp": {
+    "url": "https://store-images.s-microsoft.com/image/apps.6954.70698037221387097.3b2c0f5d-eb4e-4cd8-8075-77e281650e1e.b67a76ef-0f57-41db-8c79-25311c6ffcfb",
+    "source": "xbox-store-jp"
+  },
+  "dbz-kakarot-switch-jp": {
+    "url": "https://cdn.suruga-ya.jp/database/pics_webp/game/109001680.jpg.webp",
+    "source": "suruga-ya"
+  },
+  "db-the-breakers-ps4-jp": {
+    "url": "https://cdn.suruga-ya.jp/database/pics_webp/game/107006044.jpg.webp",
+    "source": "suruga-ya"
+  },
+  "db-the-breakers-switch-jp": {
+    "url": "https://shop.r10s.jp/book/cabinet/4741/4571577994741.jpg",
+    "source": "rakuten-books"
+  },
+  "dbz-kakarot-ps5-jp": {
+    "url": "https://shop.r10s.jp/book/cabinet/2955/4571579012955.jpg",
+    "source": "rakuten-books"
+  },
+  "db-fighterz-ps5-jp": {
+    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202402/1607/acfc315872d0b4daece868ac4f4b29100fcd858d620a6e6b.jpg",
+    "source": "playstation-store-jp"
+  },
+  "db-xenoverse-2-ps5-jp": {
+    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202401/1610/ad230c5f336d73e8dd05db5c6a33f597a1b4d260d65502aa.jpg",
+    "source": "playstation-store-jp"
+  },
+  "db-sparking-zero-ps5-jp": {
+    "url": "https://image.yodobashi.com/product/100/000/001/008/529/095/100000001008529095_10204.jpg",
+    "source": "yodobashi",
+    "rognerBlanc": true
+  },
+  "db-sparking-zero-xsx-jp": {
+    "url": "https://store-images.s-microsoft.com/image/apps.3495.14060430180618934.c0a9b41f-a17f-4b06-846f-2ba08340acb3.99516a47-d28d-4ed2-a142-73953d72b76d",
+    "source": "xbox-store-jp"
+  },
+  "db-sparking-zero-switch-jp": {
+    "url": "https://shop.r10s.jp/book/cabinet/4168/4573608194168.jpg",
+    "source": "rakuten-books"
+  },
+  "db-sparking-zero-switch2-jp": {
+    "url": "https://shop.r10s.jp/book/cabinet/9743/4573608199743.jpg",
+    "source": "rakuten-books"
   }
 }
