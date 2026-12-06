@@ -420,6 +420,17 @@ export function Catalogue({ objets }: { objets: ObjetCatalogue[] }) {
                       >
                         {objet.marche}
                       </span>
+                      {objet.categorie === "jeu" && objet.edition && (
+                        <span
+                          className={`rounded bg-accent-doux font-semibold text-accent-fonce ${
+                            compact
+                              ? "px-1 py-0.5 text-[9px]"
+                              : "px-1.5 py-0.5 text-[10px]"
+                          }`}
+                        >
+                          {objet.edition}
+                        </span>
+                      )}
                     </div>
                     <h2
                       className={`font-titre font-bold ${
