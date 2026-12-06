@@ -53,3 +53,4 @@ jobs:
           node scripts/jaquettes-jump-comics.mjs $ARGS
           node scripts/jaquettes-jump-remix.mjs $ARGS
           node scripts/jaquettes-guides-artbooks-japon.mjs $ARGS
+          node scripts/jaquettes-jeux-japon.mjs $ARGS
