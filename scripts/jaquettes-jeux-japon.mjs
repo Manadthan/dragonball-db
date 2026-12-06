@@ -138,37 +138,44 @@ async function ecrireEnBase(forcer) {
 
   const version = `v${Date.now().toString(36).slice(-5)}`;
   let importees = 0;
+  let erreurs = 0;
 
   for (const objet of cibles) {
-    const dl = await telechargerJaquette(objet.slug, SOURCES[objet.slug]);
-    const base = `${objet.slug}-${version}`;
+    try {
+      const dl = await telechargerJaquette(objet.slug, SOURCES[objet.slug]);
+      const base = `${objet.slug}-${version}`;
 
-    for (const taille of TAILLES) {
-      const webp = await sharp(dl.octets)
-        .resize({ width: taille, withoutEnlargement: true })
-        .webp({ quality: 88 })
-        .toBuffer();
-      await televerserAvecReessai(supabase, `${base}-${taille}.webp`, webp);
+      for (const taille of TAILLES) {
+        const webp = await sharp(dl.octets)
+          .resize({ width: taille, withoutEnlargement: true })
+          .webp({ quality: 88 })
+          .toBuffer();
+        await televerserAvecReessai(supabase, `${base}-${taille}.webp`, webp);
+      }
+
+      const { error: errMaj } = await supabase
+        .from("objets")
+        .update({ image_path: base, updated_at: new Date().toISOString() })
+        .eq("id", objet.id);
+      if (errMaj) {
+        throw new Error(`MAJ ${objet.slug} : ${errMaj.message}`);
+      }
+
+      importees++;
+      console.log(
+        `[${importees}/${cibles.length}] ${objet.slug} : ${dl.width}×${dl.height} → ${base}`,
+      );
+    } catch (err) {
+      erreurs++;
+      console.error(`Erreur ${objet.slug} : ${err.message}`);
     }
-
-    const { error: errMaj } = await supabase
-      .from("objets")
-      .update({ image_path: base, updated_at: new Date().toISOString() })
-      .eq("id", objet.id);
-    if (errMaj) {
-      throw new Error(`MAJ ${objet.slug} : ${errMaj.message}`);
-    }
-
-    importees++;
-    console.log(
-      `[${importees}/${cibles.length}] ${objet.slug} : ${dl.width}×${dl.height} → ${base}`,
-    );
     await pause(120);
   }
 
   console.log(
-    `Terminé : ${importees} jaquette(s) de jeux vidéo publiée(s) dans ${BUCKET}.`,
+    `Terminé : ${importees} jaquette(s) de jeux vidéo publiée(s) dans ${BUCKET}, ${erreurs} erreur(s).`,
   );
+  if (erreurs > 0) process.exit(1);
 }
 
 if (process.argv.includes("--ecrire")) {
