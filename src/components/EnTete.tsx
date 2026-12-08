@@ -6,6 +6,8 @@ import { useCollection } from "@/lib/collection/navigateur";
 
 type Theme = "auto" | "clair" | "sombre";
 const CLE_THEME = "dragonball-db:theme";
+const URL_HUB =
+  process.env.NEXT_PUBLIC_HUB_URL || "https://mon-site-sdlc.vercel.app/hub";
 
 function lireTheme(): Theme {
   if (typeof window === "undefined") return "auto";
@@ -43,7 +45,7 @@ export function EnTete() {
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-4">
         <Link
           href="/"
-          className="flex items-center gap-2 font-titre text-lg font-bold tracking-tight"
+          className="flex shrink-0 items-center gap-2 font-titre text-lg font-bold tracking-tight"
         >
           <span
             aria-hidden="true"
@@ -54,6 +56,12 @@ export function EnTete() {
           Dragon Ball DB
         </Link>
         <div className="flex items-center gap-1.5 sm:gap-2">
+          <a
+            href={URL_HUB}
+            className="flex h-9 items-center rounded-lg border border-bordure bg-surface px-2.5 text-xs font-semibold text-texte-doux hover:border-accent hover:text-texte"
+          >
+            Hub
+          </a>
           {collection.proprietaire && (
             <Link
               href="/objets/nouveau"
