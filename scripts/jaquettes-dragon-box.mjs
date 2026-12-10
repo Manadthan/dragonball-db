@@ -1,10 +1,12 @@
-// Import des jaquettes officielles des 12 coffrets DVD Dragon Box :
-//   - 5 coffrets japonais (DB, DBZ Vol. 1 & 2, DBGT, The Movies) via les scans haute définition Kanzenshuu (face avant recadrée)
-//   - 7 coffrets américains FUNimation (Dragon Box Z Vol. 1 à 7) via Blu-ray.com + fallback Kanzenshuu
-// vers le bucket public `dragonball-visuels` (WebP 300w + 680w).
+// Import des jaquettes décrites par un manifeste (slug → sources) vers le bucket public `dragonball-visuels` (WebP 300w + 680w) :
+//   - data/dragon-box-couvertures.json : 12 coffrets DVD Dragon Box
+//       · 5 coffrets japonais (DB, DBZ Vol. 1 & 2, DBGT, The Movies) via les scans Kanzenshuu (face avant recadrée)
+//       · 7 coffrets américains FUNimation (Dragon Box Z Vol. 1 à 7) via Blu-ray.com + fallback Kanzenshuu
+//   - data/video-japon-couvertures.json : DVD et Blu-ray japonais du guide Kanzenshuu
+//       (Dragon Ball Kai, Dragon Ball Super, The Movies Blu-ray, Battle of Gods, Jump Super Anime Tour)
 //
 // Usages :
-//   node scripts/jaquettes-dragon-box.mjs --verifier            (vérifie le téléchargement et les dimensions des 12 visuels)
+//   node scripts/jaquettes-dragon-box.mjs --verifier            (vérifie le téléchargement et les dimensions de tous les visuels)
 //   node scripts/jaquettes-dragon-box.mjs --ecrire              (importe les jaquettes manquantes)
 //   node scripts/jaquettes-dragon-box.mjs --ecrire --forcer     (remplace aussi les jaquettes déjà présentes)
 //
@@ -21,8 +23,12 @@ const BUCKET = "dragonball-visuels";
 const TAILLES = [300, 680];
 const CONCURRENCE = 4;
 const __dir = dirname(fileURLToPath(import.meta.url));
-const manifeste = JSON.parse(
-  readFileSync(join(__dir, "data", "dragon-box-couvertures.json"), "utf8"),
+const MANIFESTES = ["dragon-box-couvertures.json", "video-japon-couvertures.json"];
+const manifeste = Object.assign(
+  {},
+  ...MANIFESTES.map((fichier) =>
+    JSON.parse(readFileSync(join(__dir, "data", fichier), "utf8")),
+  ),
 );
 
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -181,7 +187,7 @@ async function verifierSources() {
     }
   }
   console.log(
-    `\nVérification Dragon Box : ${ok}/${slugs.length} OK, ${erreurs} erreur(s).`,
+    `\nVérification des jaquettes vidéo : ${ok}/${slugs.length} OK, ${erreurs} erreur(s).`,
   );
   if (erreurs > 0) process.exit(1);
 }
@@ -199,7 +205,7 @@ async function main() {
 
   if (!ecrire) {
     console.log(
-      "Mode aperçu uniquement. Ajoutez `--verifier` pour tester les sources ou `--ecrire` pour publier les jaquettes Dragon Box dans Supabase.",
+      "Mode aperçu uniquement. Ajoutez `--verifier` pour tester les sources ou `--ecrire` pour publier les jaquettes vidéo dans Supabase.",
     );
     return;
   }
@@ -214,7 +220,7 @@ async function main() {
     .from("objets")
     .select("slug, image_path")
     .eq("categorie", "video")
-    .eq("edition", "Dragon Box")
+    .in("slug", Object.keys(manifeste))
     .order("slug");
   if (error) throw new Error(`lecture objets : ${error.message}`);
 
@@ -222,7 +228,7 @@ async function main() {
     (o) => manifeste[o.slug] && (forcer || !o.image_path),
   );
   console.log(
-    `Coffrets DVD Dragon Box : ${objets?.length ?? 0} coffret(s) en base, ${aTraiter.length} jaquette(s) à importer.`,
+    `Vidéo (Dragon Box et Kanzenshuu) : ${objets?.length ?? 0} objet(s) en base, ${aTraiter.length} jaquette(s) à importer.`,
   );
 
   const version = `v${Date.now().toString(36).slice(-5)}`;
@@ -254,7 +260,7 @@ async function main() {
   await Promise.all(Array.from({ length: CONCURRENCE }, () => travailleur()));
 
   console.log(
-    `\nBilan Dragon Box : ${ok}/${aTraiter.length} publiée(s), ${erreurs} erreur(s).`,
+    `\nBilan des jaquettes vidéo : ${ok}/${aTraiter.length} publiée(s), ${erreurs} erreur(s).`,
   );
   if (erreurs > 0) process.exit(1);
 }
