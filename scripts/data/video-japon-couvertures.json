@@ -1,0 +1,673 @@
+{
+  "kai-dvd-jp-01": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/01_large.jpg"
+      }
+    ]
+  },
+  "kai-dvd-jp-02": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/02_large.jpg"
+      }
+    ]
+  },
+  "kai-dvd-jp-03": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/03_large.jpg"
+      }
+    ]
+  },
+  "kai-dvd-jp-04": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/04_large.jpg"
+      }
+    ]
+  },
+  "kai-dvd-jp-05": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/05_large.jpg"
+      }
+    ]
+  },
+  "kai-dvd-jp-06": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/06_large.jpg"
+      }
+    ]
+  },
+  "kai-dvd-jp-07": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/07_large.jpg"
+      }
+    ]
+  },
+  "kai-dvd-jp-08": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/08_large.jpg"
+      }
+    ]
+  },
+  "kai-dvd-jp-09": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/09_large.jpg"
+      }
+    ]
+  },
+  "kai-dvd-jp-10": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/10_large.jpg"
+      }
+    ]
+  },
+  "kai-dvd-jp-11": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/11_large.jpg"
+      }
+    ]
+  },
+  "kai-dvd-jp-12": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/12_large.jpg"
+      }
+    ]
+  },
+  "kai-dvd-jp-13": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/13_large.jpg"
+      }
+    ]
+  },
+  "kai-dvd-jp-14": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/14_large.jpg"
+      }
+    ]
+  },
+  "kai-dvd-jp-15": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/15_large.jpg"
+      }
+    ]
+  },
+  "kai-dvd-jp-16": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/16_large.jpg"
+      }
+    ]
+  },
+  "kai-dvd-jp-17": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/17_large.jpg"
+      }
+    ]
+  },
+  "kai-dvd-jp-18": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/18_large.jpg"
+      }
+    ]
+  },
+  "kai-cell-dvd-jp-01": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/19_large.jpg"
+      }
+    ]
+  },
+  "kai-cell-dvd-jp-02": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/20_large.jpg"
+      }
+    ]
+  },
+  "kai-cell-dvd-jp-03": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/21_large.jpg"
+      }
+    ]
+  },
+  "kai-cell-dvd-jp-04": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/22_large.jpg"
+      }
+    ]
+  },
+  "kai-cell-dvd-jp-05": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/23_large.jpg"
+      }
+    ]
+  },
+  "kai-cell-dvd-jp-06": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/24_large.jpg"
+      }
+    ]
+  },
+  "kai-cell-dvd-jp-07": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/25_large.jpg"
+      }
+    ]
+  },
+  "kai-cell-dvd-jp-08": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/26_large.jpg"
+      }
+    ]
+  },
+  "kai-cell-dvd-jp-09": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/27_large.jpg"
+      }
+    ]
+  },
+  "kai-cell-dvd-jp-10": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/28_large.jpg"
+      }
+    ]
+  },
+  "kai-cell-dvd-jp-11": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/29_large.jpg"
+      }
+    ]
+  },
+  "kai-cell-dvd-jp-12": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/30_large.jpg"
+      }
+    ]
+  },
+  "kai-cell-dvd-jp-13": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/31_large.jpg"
+      }
+    ]
+  },
+  "kai-cell-dvd-jp-14": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/32_large.jpg"
+      }
+    ]
+  },
+  "kai-cell-dvd-jp-15": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/dvd/33_large.jpg"
+      }
+    ]
+  },
+  "kai-saiyan-freezer-coffret-dvd-jp": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/box/saiyan_large.png"
+      }
+    ]
+  },
+  "kai-cell-coffret-dvd-jp": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/box/cell_large.png"
+      }
+    ]
+  },
+  "kai-bd-jp-starter": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/bd/v01_large.jpg"
+      }
+    ]
+  },
+  "kai-bd-box-jp-01": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/bd/01_large.jpg"
+      }
+    ]
+  },
+  "kai-bd-box-jp-02": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/bd/02_large.jpg"
+      }
+    ]
+  },
+  "kai-bd-box-jp-03": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/bd/03_large.jpg"
+      }
+    ]
+  },
+  "kai-bd-box-jp-04": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/bd/04_large.jpg"
+      }
+    ]
+  },
+  "kai-cell-bd-box-jp-01": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/bd/05_large.jpg"
+      }
+    ]
+  },
+  "kai-cell-bd-box-jp-02": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/bd/06_large.jpg"
+      }
+    ]
+  },
+  "kai-cell-bd-box-jp-03": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/bd/07_large.jpg"
+      }
+    ]
+  },
+  "kai-cell-bd-box-jp-04": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/bd/08_large.jpg"
+      }
+    ]
+  },
+  "kai-saiyan-freezer-coffret-bd-jp": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/box/saiyan_large.png"
+      }
+    ]
+  },
+  "kai-cell-coffret-bd-jp": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/box/cell_large.png"
+      }
+    ]
+  },
+  "kai-boo-bd-box-jp-01": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/box/01_large.png"
+      }
+    ]
+  },
+  "kai-boo-dvd-box-jp-01": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/box/01_large.png"
+      }
+    ]
+  },
+  "kai-boo-bd-box-jp-02": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/box/02_large.png"
+      }
+    ]
+  },
+  "kai-boo-dvd-box-jp-02": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/box/02_large.png"
+      }
+    ]
+  },
+  "kai-boo-bd-box-jp-03": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/box/03_large.png"
+      }
+    ]
+  },
+  "kai-boo-dvd-box-jp-03": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/box/03_large.png"
+      }
+    ]
+  },
+  "kai-boo-bd-box-jp-04": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/box/04_large.png"
+      }
+    ]
+  },
+  "kai-boo-dvd-box-jp-04": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/box/04_large.png"
+      }
+    ]
+  },
+  "kai-boo-bd-box-jp-05": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/box/05_large.png"
+      }
+    ]
+  },
+  "kai-boo-dvd-box-jp-05": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/kai/box/05_large.png"
+      }
+    ]
+  },
+  "dbs-bd-box-jp-01": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/01_large.png"
+      }
+    ]
+  },
+  "dbs-dvd-box-jp-01": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/01_large.png"
+      }
+    ]
+  },
+  "dbs-bd-box-jp-02": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/02_large.png"
+      }
+    ]
+  },
+  "dbs-dvd-box-jp-02": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/02_large.png"
+      }
+    ]
+  },
+  "dbs-bd-box-jp-03": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/03_large.png"
+      }
+    ]
+  },
+  "dbs-dvd-box-jp-03": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/03_large.png"
+      }
+    ]
+  },
+  "dbs-bd-box-jp-04": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/04_large.png"
+      }
+    ]
+  },
+  "dbs-dvd-box-jp-04": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/04_large.png"
+      }
+    ]
+  },
+  "dbs-bd-box-jp-05": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/05_large.png"
+      }
+    ]
+  },
+  "dbs-dvd-box-jp-05": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/05_large.png"
+      }
+    ]
+  },
+  "dbs-bd-box-jp-06": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/06_large.png"
+      }
+    ]
+  },
+  "dbs-dvd-box-jp-06": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/06_large.png"
+      }
+    ]
+  },
+  "dbs-bd-box-jp-07": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/07_large.png"
+      }
+    ]
+  },
+  "dbs-dvd-box-jp-07": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/07_large.png"
+      }
+    ]
+  },
+  "dbs-bd-box-jp-08": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/08_large.png"
+      }
+    ]
+  },
+  "dbs-dvd-box-jp-08": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/08_large.png"
+      }
+    ]
+  },
+  "dbs-bd-box-jp-09": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/09_large.png"
+      }
+    ]
+  },
+  "dbs-dvd-box-jp-09": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/09_large.png"
+      }
+    ]
+  },
+  "dbs-bd-box-jp-10": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/10_large.png"
+      }
+    ]
+  },
+  "dbs-dvd-box-jp-10": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/10_large.png"
+      }
+    ]
+  },
+  "dbs-bd-box-jp-11": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/11_large.png"
+      }
+    ]
+  },
+  "dbs-dvd-box-jp-11": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/11_large.png"
+      }
+    ]
+  },
+  "dbs-coffret-integral-bd-jp-1": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/box-part1_large.png"
+      }
+    ]
+  },
+  "dbs-coffret-integral-dvd-jp-1": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/box-part1_large.png"
+      }
+    ]
+  },
+  "dbs-coffret-integral-bd-jp-2": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/box-part2_large.png"
+      }
+    ]
+  },
+  "dbs-coffret-integral-dvd-jp-2": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/super/box-part2_large.png"
+      }
+    ]
+  },
+  "db-movies-bd-jp-01": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/movies/bd/01-lg.png"
+      }
+    ]
+  },
+  "db-movies-bd-jp-02": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/movies/bd/02-lg.png"
+      }
+    ]
+  },
+  "db-movies-bd-jp-03": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/movies/bd/03-lg.png"
+      }
+    ]
+  },
+  "db-movies-bd-jp-04": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/movies/bd/04-lg.png"
+      }
+    ]
+  },
+  "db-movies-bd-jp-05": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/movies/bd/05-lg.png"
+      }
+    ]
+  },
+  "db-movies-bd-jp-06": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/movies/bd/06-lg.png"
+      }
+    ]
+  },
+  "db-movies-bd-jp-07": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/movies/bd/07-lg.png"
+      }
+    ]
+  },
+  "db-movies-bd-jp-08": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/movies/bd/08-lg.png"
+      }
+    ]
+  },
+  "bog-edition-limitee-bd-jp": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/bog/le/box2.jpg"
+      }
+    ]
+  },
+  "bog-edition-limitee-dvd-jp": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/bog/le/box1.jpg"
+      }
+    ]
+  },
+  "bog-edition-standard-bd-jp": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/bog/se/slip-front.png"
+      }
+    ]
+  },
+  "bog-edition-standard-dvd-jp": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/bog/se/slip-front.png"
+      }
+    ]
+  },
+  "jump-super-anime-tour-dvd-jp": {
+    "sources": [
+      {
+        "url": "https://www.kanzenshuu.com/guides/home-video/jp/jsat/cover.png",
+        "crop": {
+          "left": 166,
+          "top": 0,
+          "width": 154,
+          "height": 216
+        }
+      }
+    ]
+  }
+}

@@ -1,20 +1,20 @@
 -- Tests pgTAP du socle Dragon Ball DB (schéma dédié `dragonball`) : tables, droits, RLS et possessions privées.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(31);
+select plan(33);
 
 select has_table('dragonball', 'objets', 'table dragonball.objets');
 select has_table('dragonball', 'profils', 'table dragonball.profils');
 select has_table('dragonball', 'possessions', 'table dragonball.possessions');
 select has_table('dragonball', 'souhaits', 'table dragonball.souhaits');
-select is((select count(*)::int from dragonball.objets), 734, '734 objets (5 de départ + 103 DVD individuels + 11 nouveaux Dragon Box + 204 livres Glénat + 252 Jump Comics Japon + 25 Jump Remix + 41 guides et artbooks Japon + 93 jeux vidéo Japon)');
+select is((select count(*)::int from dragonball.objets), 829, '829 objets (5 de départ + 103 DVD individuels + 11 nouveaux Dragon Box + 204 livres Glénat + 252 Jump Comics Japon + 25 Jump Remix + 41 guides et artbooks Japon + 93 jeux vidéo Japon + 95 vidéos japonaises Kanzenshuu)');
 select is(
   (select count(*)::int from dragonball.objets where edition = 'DVD individuels' and editeur = 'Pony Canyon'),
   86,
   '86 DVD individuels Pony Canyon (26 DB + 49 DBZ + 11 DBGT)'
 );
 select is(
-  (select count(*)::int from dragonball.objets where edition = 'DVD individuels' and editeur = 'Toei Video'),
+  (select count(*)::int from dragonball.objets where edition = 'DVD individuels' and editeur = 'Toei Video' and slug like 'db-movies-dvd-jp-%'),
   17,
   '17 DVD individuels Dragon Ball The Movies (Toei Video)'
 );
@@ -22,6 +22,16 @@ select is(
   (select count(*)::int from dragonball.objets where edition = 'Dragon Box' and marche = 'JAP'),
   5,
   '5 coffrets DVD Dragon Box japonais (DB, DBZ Vol. 1 & 2, DBGT, The Movies)'
+);
+select is(
+  (select count(*)::int from dragonball.objets where categorie = 'video' and marche = 'JAP' and slug ~ '^(kai|dbs|bog|db-movies-bd|jump-super-anime-tour)-'),
+  95,
+  '95 vidéos japonaises du guide Kanzenshuu (Kai 56, Super 26, The Movies Blu-ray 8, Battle of Gods 4, Jump Super Anime Tour 1)'
+);
+select is(
+  (select count(*)::int from dragonball.objets where categorie = 'video' and marche = 'JAP' and edition in ('Coffrets Blu-ray', 'Blu-ray individuels')),
+  39,
+  '39 Blu-ray japonais (Kai, Super, The Movies, Battle of Gods)'
 );
 select is(
   (select count(*)::int from dragonball.objets where edition = 'Dragon Box' and marche = 'US'),
