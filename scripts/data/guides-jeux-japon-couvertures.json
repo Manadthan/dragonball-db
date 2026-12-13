@@ -1,0 +1,294 @@
+{
+  "guide-db-shenlong-no-nazo-fc": {
+    "reference": "9784834210538",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/jump/fam_shenron.jpg"
+    ]
+  },
+  "guide-db-daimao-fukkatsu-fc": {
+    "reference": "9784834210699",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/jump/fam_daimao.jpg"
+    ]
+  },
+  "guide-dbz-kyoshu-saiyajin-fc": {
+    "reference": "9784834210170",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/jump/fam_kyoushuu.jpg"
+    ]
+  },
+  "guide-dbz-2-gekishin-freeza-fc": {
+    "reference": "9784834210200",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/jump/fam_geki.jpg"
+    ]
+  },
+  "guide-dbz-super-saiya-densetsu-sfc": {
+    "reference": "9784834211429",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/jump/sfc_saiya_legend.jpg"
+    ]
+  },
+  "guide-dbz-3-ressen-jinzoningen-fc": {
+    "reference": "9784834211436",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/jump/fam_ressen.jpg"
+    ]
+  },
+  "guide-dbz-super-butoden-sfc": {
+    "reference": "9784834211467",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/jump/sfc_butouden.jpg"
+    ]
+  },
+  "guide-dbz-gaiden-saiyajin-zetsumetsu-keikaku-fc": {
+    "reference": "1067301021003",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/fam_gaiden.jpg"
+    ]
+  },
+  "guide-dbz-super-butoden-2-sfc": {
+    "reference": "1067301061009",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/sfc_butouden2.jpg"
+    ]
+  },
+  "guide-dbz-super-butoden-3-sfc": {
+    "reference": "1067301131009",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/sfc_butouden3.jpg"
+    ]
+  },
+  "guide-dbz-goku-hishoden-gb": {
+    "reference": "1067301150703",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/gb_goku.jpg"
+    ]
+  },
+  "guide-dbz-ultimate-battle-22-ps1": {
+    "reference": "1067301290850",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ps_ultimate.jpg"
+    ]
+  },
+  "guide-db-final-bout-hyper-dimension-ps1-sfc": {
+    "reference": "9784081080601",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ps_final.jpg"
+    ]
+  },
+  "guide-dbz-densetsu-no-cho-senshi-tachi-gbc": {
+    "reference": "9784087791921",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/gbc_densetsu.jpg"
+    ]
+  },
+  "guide-dbz-budokai-ps2": {
+    "reference": "9784087792249",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ps2_dbz.jpg"
+    ]
+  },
+  "guide-dbz-2-budokai-2-ps2": {
+    "reference": "9784087792768",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ps2_dbz2.jpg"
+    ]
+  },
+  "guide-dbz-buku-togeki-gba": {
+    "reference": "9784087792836",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/gba_bukuu.jpg"
+    ]
+  },
+  "guide-db-advance-adventure-gba": {
+    "reference": "9784087793031",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/gba_advance.jpg"
+    ]
+  },
+  "guide-dbz-3-budokai-3-ps2": {
+    "reference": "9784087793178",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ps2_dbz3.jpg"
+    ]
+  },
+  "guide-dbz-sparking-ps2": {
+    "reference": "9784087793413",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ps2_sparking.jpg"
+    ]
+  },
+  "guide-dbz-buku-ressen-nds": {
+    "reference": "9784087793444",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ds_bukuu.jpg"
+    ]
+  },
+  "guide-dbz-shin-budokai-psp": {
+    "reference": "9784087793666",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/psp_shin.jpg"
+    ]
+  },
+  "guide-super-dragon-ball-z-ps2": {
+    "reference": "9784087793710",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ps2_super.jpg"
+    ]
+  },
+  "guide-dbz-sparking-neo-ps2": {
+    "reference": "9784087793857",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ps2_neo.jpg"
+    ]
+  },
+  "guide-dbz-harukanaru-goku-densetsu-nds": {
+    "reference": "9784087794168",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ds_haruka.jpg"
+    ]
+  },
+  "guide-dbz-sparking-meteor-ps2-wii": {
+    "reference": "9784087794366",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ps2_meteor.jpg"
+    ]
+  },
+  "guide-dbz-burst-limit-ps3-x360": {
+    "reference": "9784087794632",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ps3_burst.jpg"
+    ]
+  },
+  "guide-db-ds-nds": {
+    "reference": "9784087794762",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ds_ds.jpg"
+    ]
+  },
+  "guide-dbz-infinite-world-ps2": {
+    "reference": "9784087794861",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ps2_infinite.jpg"
+    ]
+  },
+  "guide-db-kai-saiyajin-raishu-nds": {
+    "reference": "9784087795035",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ds_kai.jpg"
+    ]
+  },
+  "guide-db-tenkaichi-daiboken-wii": {
+    "reference": "9784087795134",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/wii_bouken.jpg"
+    ]
+  },
+  "guide-db-raging-blast-ps3-x360": {
+    "reference": "9784087795271",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ps3_raging.jpg"
+    ]
+  },
+  "guide-db-ds-2-totsugeki-red-ribbon-gun-nds": {
+    "reference": "9784087795455",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ds_ds2.jpg"
+    ]
+  },
+  "guide-db-tag-vs-psp": {
+    "reference": "9784087795707",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/psp_tag.jpg"
+    ]
+  },
+  "guide-db-raging-blast-2-ps3-x360": {
+    "reference": "9784087795745",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ps3_raging2.jpg"
+    ]
+  },
+  "guide-db-kai-ultimate-butoden-nds": {
+    "reference": "9784087795851",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ds_ultimate.jpg"
+    ]
+  },
+  "guide-db-ultimate-blast-ps3-x360": {
+    "reference": "9784087796148",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ps3_ultimate.jpg"
+    ]
+  },
+  "guide-db-heroes-ultimate-mission-3ds": {
+    "reference": "9784087796513",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/3ds_ultimate_mission.png"
+    ]
+  },
+  "guide-dbz-battle-of-z-ps3-vita-x360": {
+    "reference": "9784087796780",
+    "miniatures": []
+  },
+  "guide-db-heroes-ultimate-mission-2-3ds": {
+    "reference": "9784087796919",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/3ds_ultimate_mission_2.png"
+    ]
+  },
+  "guide-db-xenoverse": {
+    "reference": "9784087797084",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ps4_xenoverse.png"
+    ]
+  },
+  "guide-dbz-cho-kyukyoku-butoden-3ds": {
+    "reference": "9784087797213",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/3ds_extreme_butoden.png"
+    ]
+  },
+  "guide-db-fusions-3ds": {
+    "reference": "9784087797428",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/3ds_fusions.png"
+    ]
+  },
+  "guide-db-xenoverse-2-ps4": {
+    "reference": "9784087797466",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ps4_xenoverse2.png"
+    ]
+  },
+  "guide-db-heroes-ultimate-mission-x-3ds": {
+    "reference": "9784087797558",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/3ds_ultimate_mission_X.png"
+    ]
+  },
+  "guide-db-fighterz-ps4-xone": {
+    "reference": "9784087797664",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ps4_fighterz.png"
+    ]
+  },
+  "guide-super-db-heroes-world-mission-switch": {
+    "reference": "9784087797749",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/switch_worldmission.png"
+    ]
+  },
+  "guide-dbz-kakarot-ps4-xone": {
+    "reference": "9784087797824",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ps4_kakarot.png"
+    ]
+  },
+  "guide-db-sparking-zero": {
+    "reference": "9784087798210",
+    "miniatures": [
+      "https://www.kanzenshuu.com/guides/databook/game/v-jump/ps5_sparking_zero.png"
+    ]
+  }
+}

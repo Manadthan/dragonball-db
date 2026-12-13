@@ -2,7 +2,7 @@ name: Import des visuels du catalogue
 
 # Exécute séquentiellement tous les scripts idempotents d'import de visuels
 # (jaquettes DVD Pony Canyon / Toei Video, couvertures Glénat France, Jump Comics Japon,
-# Shueisha Jump Remix et guides & artbooks japonais)
+# Shueisha Jump Remix, guides & artbooks japonais, jeux vidéo et guides de jeux vidéo japonais)
 # dans un seul job après chaque déploiement de schéma sur main, afin d'éviter toute saturation
 # de Supabase Storage et toute annulation automatique entre workflows concurrents.
 on:
@@ -15,6 +15,8 @@ on:
     paths:
       - "scripts/data/jeux-japon-couvertures.json"
       - "scripts/jaquettes-jeux-japon.mjs"
+      - "scripts/data/guides-jeux-japon-couvertures.json"
+      - "scripts/jaquettes-guides-jeux-japon.mjs"
   workflow_dispatch:
     inputs:
       forcer:
@@ -46,7 +48,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - name: Importer les visuels manquants (DVD, Dragon Box, Glénat, Jump Comics, Jump Remix, Guides & Artbooks Japon)
+      - name: Importer les visuels manquants (DVD, Dragon Box, Glénat, Jump Comics, Jump Remix, Guides & Artbooks Japon, Jeux vidéo, Guides de jeux vidéo)
         run: |
           ARGS="--ecrire"
           if [ "${{ inputs.forcer }}" = "true" ]; then
@@ -59,3 +61,4 @@ jobs:
           node scripts/jaquettes-jump-remix.mjs $ARGS
           node scripts/jaquettes-guides-artbooks-japon.mjs $ARGS
           node scripts/jaquettes-jeux-japon.mjs $ARGS
+          node scripts/jaquettes-guides-jeux-japon.mjs $ARGS

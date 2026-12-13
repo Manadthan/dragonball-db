@@ -1,15 +1,15 @@
 -- Tests pgTAP du socle Dragon Ball DB (schéma dédié `dragonball`) : tables, droits, RLS et possessions privées.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(33);
+select plan(35);
 
 select has_table('dragonball', 'objets', 'table dragonball.objets');
 select has_table('dragonball', 'profils', 'table dragonball.profils');
 select has_table('dragonball', 'possessions', 'table dragonball.possessions');
 select has_table('dragonball', 'souhaits', 'table dragonball.souhaits');
-select is((select count(*)::int from dragonball.objets), 829, '829 objets (5 de départ + 103 DVD individuels + 11 nouveaux Dragon Box + 204 livres Glénat + 252 Jump Comics Japon + 25 Jump Remix + 41 guides et artbooks Japon + 93 jeux vidéo Japon + 95 vidéos japonaises Kanzenshuu)');
+select is((select count(*)::int from dragonball.objets), 878, '878 objets (5 de départ + 103 DVD individuels + 11 nouveaux Dragon Box + 204 livres Glénat + 252 Jump Comics Japon + 25 Jump Remix + 41 guides et artbooks Japon + 93 jeux vidéo Japon + 95 vidéos japonaises Kanzenshuu + 49 guides de jeux vidéo Japon)');
 select is(
-  (select count(*)::int from dragonball.objets where edition = 'DVD individuels' and editeur = 'Pony Canyon'),
+  (select count(*)::int from dragonball.objets where edition = 'DVD individuels' and editeur = 'Pony Canyon' and slug ~ '^(db|dbz|dbgt)-dvd-jp-'),
   86,
   '86 DVD individuels Pony Canyon (26 DB + 49 DBZ + 11 DBGT)'
 );
@@ -52,6 +52,16 @@ select is(
   (select count(*)::int from dragonball.objets where categorie = 'manga-livre' and editeur = 'Shueisha (Jump Remix)' and marche = 'JAP'),
   25,
   '25 Dragon Ball Anime Comics publiés sous le label Shueisha Jump Remix au Japon'
+);
+select is(
+  (select count(*)::int from dragonball.objets where categorie = 'manga-livre' and edition = 'Guides de jeux vidéo' and marche = 'JAP'),
+  49,
+  '49 guides officiels japonais de jeux vidéo Dragon Ball (7 Jump Comics Selection + 42 V Jump Books)'
+);
+select is(
+  (select count(*)::int from dragonball.objets where edition = 'Guides de jeux vidéo' and (reference is null or reference !~ '^(978|1067301)[0-9]+$')),
+  0,
+  'chaque guide de jeu vidéo a un ISBN-13 ou un code JAN V Jump'
 );
 select is(
   (select count(*)::int from dragonball.objets where categorie = 'manga-livre' and editeur = 'Shueisha' and marche = 'JAP'),
@@ -136,7 +146,7 @@ select throws_ok(
 -- Un visiteur voit le catalogue public mais ne peut pas lire les possessions ni les souhaits.
 set local role anon;
 set local request.jwt.claims = '{"role": "anon"}';
-select is((select count(*)::int from dragonball.objets), 735, 'un visiteur lit le catalogue public');
+select is((select count(*)::int from dragonball.objets), 879, 'un visiteur lit le catalogue public (878 + l''objet ajouté par le propriétaire)');
 select throws_ok(
   $$select * from dragonball.possessions$$,
   '42501', null, 'un visiteur n''a aucun accès à dragonball.possessions'
