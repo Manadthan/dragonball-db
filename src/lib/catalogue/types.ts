@@ -13,6 +13,7 @@ export const CATEGORIES: readonly {
   { valeur: "video", libelle: "DVD / Blu-ray", court: "Vidéo" },
   { valeur: "carte", libelle: "Cartes à collectionner", court: "Cartes" },
   { valeur: "jeu", libelle: "Jeux vidéo", court: "Jeux" },
+  { valeur: "guide", libelle: "Guides de jeux vidéo", court: "Guides" },
   { valeur: "figurine", libelle: "Figurines & goodies", court: "Figurines" },
 ];
 

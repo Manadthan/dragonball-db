@@ -160,7 +160,8 @@ export type Database = {
       est_proprietaire: { Args: Record<PropertyKey, never>; Returns: boolean };
     };
     Enums: {
-      categorie_objet: "manga-livre" | "video" | "carte" | "jeu" | "figurine";
+      categorie_objet:
+        "manga-livre" | "video" | "carte" | "jeu" | "guide" | "figurine";
       ere_db: "dragon-ball" | "dbz" | "dbgt" | "dbs" | "daima" | "films";
       marche: "FR" | "JAP" | "US";
       role_compte: "proprietaire" | "collectionneur";
@@ -291,7 +292,14 @@ export type CompositeTypes<
 export const Constants = {
   dragonball: {
     Enums: {
-      categorie_objet: ["manga-livre", "video", "carte", "jeu", "figurine"],
+      categorie_objet: [
+        "manga-livre",
+        "video",
+        "carte",
+        "jeu",
+        "guide",
+        "figurine",
+      ],
       ere_db: ["dragon-ball", "dbz", "dbgt", "dbs", "daima", "films"],
       marche: ["FR", "JAP", "US"],
       role_compte: ["proprietaire", "collectionneur"],

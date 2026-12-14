@@ -16,7 +16,8 @@ export default async function Home() {
             Catalogue Dragon Ball
           </h1>
           <p className="text-sm text-texte-doux">
-            Mangas &amp; livres, DVD/Blu-ray, cartes, jeux vidéo et figurines.
+            Mangas &amp; livres, DVD/Blu-ray, cartes, jeux vidéo, guides et
+            figurines.
           </p>
         </div>
         <Catalogue objets={objets} />

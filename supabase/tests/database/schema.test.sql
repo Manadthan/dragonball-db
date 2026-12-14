@@ -54,7 +54,7 @@ select is(
   '25 Dragon Ball Anime Comics publiés sous le label Shueisha Jump Remix au Japon'
 );
 select is(
-  (select count(*)::int from dragonball.objets where categorie = 'manga-livre' and edition = 'Guides de jeux vidéo' and marche = 'JAP'),
+  (select count(*)::int from dragonball.objets where categorie = 'guide' and edition = 'Guides de jeux vidéo' and marche = 'JAP'),
   49,
   '49 guides officiels japonais de jeux vidéo Dragon Ball (7 Jump Comics Selection + 42 V Jump Books)'
 );

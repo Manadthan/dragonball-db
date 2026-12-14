@@ -130,7 +130,7 @@ export function Catalogue({ objets }: { objets: ObjetCatalogue[] }) {
 
   return (
     <div className="flex flex-col gap-4">
-      {/* 5 catégories natives en pilules défilables */}
+      {/* 6 catégories natives en pilules défilables */}
       <div
         className="flex gap-2 overflow-x-auto pb-1"
         role="group"
