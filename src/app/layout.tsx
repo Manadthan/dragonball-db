@@ -12,7 +12,7 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: "Dragon Ball DB — Catalogue & suivi de collection",
   description:
-    "Base de référence Dragon Ball : mangas & livres, DVD/Blu-ray, cartes à collectionner, jeux vidéo et figurines.",
+    "Base de référence Dragon Ball : mangas & livres, DVD/Blu-ray, cartes à collectionner, jeux vidéo, guides de jeux vidéo et figurines.",
 };
 
 const SCRIPT_THEME = `(() => {

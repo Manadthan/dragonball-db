@@ -4,11 +4,12 @@ Lu au début de chaque session. Résume le projet, la stack et les règles SDLC 
 
 ## Objectif
 
-Base de référence et suivi de collection **Dragon Ball** couvrant 5 catégories natives :
+Base de référence et suivi de collection **Dragon Ball** couvrant 6 catégories natives :
 - `manga-livre` — Mangas, livres, artbooks & guides
 - `video` — DVD / Blu-ray (anime, films, coffrets)
 - `carte` — Cartes à collectionner (Carddass, Super Battle…)
 - `jeu` — Jeux vidéo Dragon Ball
+- `guide` — Guides de jeux vidéo (攻略本 Jump Comics Selection / V Jump Books)
 - `figurine` — Figurines & goodies
 
 Compatible nativement avec `mon-site-sdlc` via le contrat **`GET /api/suivi`** (`Authorization: Bearer <SUIVI_API_TOKEN>`).

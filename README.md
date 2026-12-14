@@ -2,12 +2,13 @@
 
 Base de référence et suivi de collection **Dragon Ball**, construite avec la même méthode SDLC et la même stack que [`nintendo-db`](https://github.com/Manadthan/nintendo-db).
 
-## 5 catégories natives
+## 6 catégories natives
 
 - **Mangas & livres** (`manga-livre`) — mangas, artbooks, guides
 - **DVD / Blu-ray** (`video`) — anime, films, coffrets
 - **Cartes à collectionner** (`carte`) — Carddass, Super Battle…
 - **Jeux vidéo** (`jeu`)
+- **Guides de jeux vidéo** (`guide`) — guides officiels japonais (Jump Comics Selection, V Jump Books)
 - **Figurines & goodies** (`figurine`)
 
 ## Base de données partagée avec `mon-site-sdlc`

@@ -206,7 +206,7 @@ async function main() {
     .schema("dragonball")
     .from("objets")
     .select("slug, reference, image_path")
-    .eq("categorie", "manga-livre")
+    .eq("categorie", "guide")
     .eq("edition", "Guides de jeux vidéo")
     .eq("marche", "JAP")
     .order("slug");
